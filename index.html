@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>День открытых дверей | Школа СамПи</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Цвета адаптированы под предоставленные иллюстрации и стиль FutureLab */
+            --primary: #1A2B4C; /* Глубокий синий */
+            --primary-light: #2A4073;
+            --accent: #FF9F1C; /* Яркий оранжево-желтый из картинок */
+            --accent-hover: #E88C15;
+            --teal: #62C2A3; /* Мятный цвет осьминога */
+            --dark: #0F172A;
+            --light: #FDFDFD;
+            --gray-light: #F4F7F9;
+            --white: #FFFFFF;
+            --text: #334155;
+            --text-light: #64748B;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            color: var(--dark);
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            color: var(--accent);
+            position: relative;
+            display: inline-block;
+        }
+
+        .highlight::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 30%;
+            bottom: 5px;
+            left: 0;
+            background-color: var(--teal);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--white);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(255, 159, 28, 0.4);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(255, 159, 28, 0.6);
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(253, 253, 253, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-dot {
+            color: var(--teal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 600;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--teal);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.btn-small {
+            background: var(--primary);
+            color: var(--white);
+            padding: 0.6rem 1.5rem;
+            border-radius: 30px;
+        }
+        
+        .nav-links a.btn-small::after {
+            display: none;
+        }
+
+        .nav-links a.btn-small:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: var(--transition);
+        }
+
+        /* Главный экран */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 5% 60px;
+            background: var(--light);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            color: var(--text);
+        }
+
+        .hero-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            max-width: 120%;
+            height: auto;
+            mix-blend-mode: multiply; /* Убирает белый фон у картинок */
+        }
+
+        /* Декоративный штамп (Берет 1 логотип из файла stamps) */
+        .stamp-badge {
+            position: absolute;
+            top: 15%;
+            right: 0%;
+            width: 150px;
+            height: 150px;
+            background-image: url('stamps.png');
+            background-size: 400%; /* Так как в файле 4 колонки */
+            background-position: left top;
+            mix-blend-mode: multiply;
+            animation: spin 15s linear infinite;
+            opacity: 0.9;
+            z-index: -1;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Раздел "О школе" */
+        .about {
+            padding: 120px 5%;
+            background: var(--gray-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            position: relative;
+        }
+
+        .about-image {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+            animation: float 7s ease-in-out infinite reverse;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            mix-blend-mode: multiply;
+        }
+
+        .about-text {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .about-text h2 {
+            color: var(--primary);
+        }
+
+        /* Раздел "Достижения / Особенности" */
+        .features {
+            padding: 120px 5%;
+            background: var(--light);
+            text-align: center;
+        }
+
+        .features-header {
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            transition: var(--transition);
+            text-align: left;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--teal);
+            box-shadow: 0 20px 40px rgba(98, 194, 163, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            background: var(--gray-light);
+            border-radius: 20px;
+            transition: var(--transition);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+            background: var(--teal);
+            color: white;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        /* Приглашение и контакты */
+        .invite {
+            padding: 120px 5%;
+            background: var(--primary);
+            color: var(--white);
+            position: relative;
+            text-align: center;
+        }
+
+        .invite h2 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .invite-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 3.5rem 0;
+            flex-wrap: wrap;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: var(--transition);
+            min-width: 280px;
+        }
+
+        .info-box:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+            border-color: var(--teal);
+        }
+
+        .info-box span {
+            display: block;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--teal);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .info-box strong {
+            font-size: 1.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* Секретный бонус (P.S.) */
+        .ps-bonus {
+            margin-top: 5rem;
+            background: var(--white);
+            color: var(--dark);
+            padding: 3rem;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            text-align: left;
+            position: relative;
+            transform: translateY(30px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+        }
+
+        .ps-icon {
+            font-size: 4rem;
+            flex-shrink: 0;
+            background: var(--gray-light);
+            width: 100px;
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .ps-text {
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        .ps-text strong {
+            color: var(--accent);
+            font-size: 1.4rem;
+        }
+
+        footer {
+            background: #0B1221;
+            color: var(--text-light);
+            text-align: center;
+            padding: 2.5rem 5%;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .hero-container, .about {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-content, .about-text {
+                max-width: 100%;
+            }
+            .stamp-badge {
+                display: none; /* Скрываем на планшетах, чтобы не мешал тексту */
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--white);
+                flex-direction: column;
+                padding: 2rem 0;
+                gap: 1.5rem;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s ease-in-out;
+            }
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+            .menu-toggle {
+                display: flex;
+            }
+            .menu-toggle.active span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+            .menu-toggle.active span:nth-child(2) { opacity: 0; }
+            .menu-toggle.active span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+            
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            
+            .ps-bonus {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Навигация -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            Школа СамПи<span class="logo-dot">.</span>
+        </a>
+        <div class="menu-toggle" id="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#about">О школе</a></li>
+            <li><a href="#features">Наш подход</a></li>
+            <li><a href="#invite">Мероприятие</a></li>
+            <li><a href="#register" class="btn-small">Записаться</a></li>
+        </ul>
+    </header>
+
+    <main>
+        <!-- Главный экран -->
+        <section class="hero" id="hero">
+            <div class="stamp-badge"></div> <!-- Вращающийся логотип из файла stamps.png -->
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>Современная школа не должна догонять время. <br><span class="highlight">Она должна его опережать.</span></h1>
+                    <p>Первые школьные годы — это время зажигать интерес, а не тушить его.</p>
+                    <a href="#register" class="btn">Забронировать место</a>
+                </div>
+                <div class="hero-image">
+                    <!-- Изображение со множеством иконок -->
+                    <img src="elements.png" alt="Креативные элементы школы СамПи">
+                </div>
+            </div>
+        </section>
+
+        <!-- Раздел "О школе" с Осьминогом -->
+        <section class="about" id="about">
+            <div class="about-image">
+                <!-- Милый осьминог -->
+                <img src="octopus.png" alt="Школьный маскот осьминог с колбой">
+            </div>
+            <div class="about-text">
+                <h2>Скука или восторг открытий?</h2>
+                <p><strong>Помните свои начальные классы?</strong> Тяжелый портфель, скучные правила, боязнь ошибиться у доски и один вопрос: «Когда уже перемена?».</p>
+                <p>Мир изменился. Мы уверены: современная школа не должна догонять время. Она должна его опережать. И мы решили: первые школьные годы — это время зажигать интерес, а не тушить его.</p>
+                <p>В 7–10 лет мозг ребенка впитывает всё. Вопрос лишь в том, что именно он будет впитывать: скуку или восторг открытий?</p>
+            </div>
+        </section>
+
+        <!-- Раздел "Подход" -->
+        <section class="features" id="features">
+            <div class="features-header">
+                <h2>Больше, чем просто стандарты</h2>
+                <p>Мы не просто даем сильную академическую базу (это по умолчанию). Мы опережаем стандарты и создали среду, где таланты раскрываются прямо в стенах школы:</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Технологии вместо гаджетов</h3>
+                    <p>Дети не просто смотрят мультики — они создают их в нашей студии мультипликации. Не просто играют в машинки, а собирают их на робототехнике.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3>Искусство</h3>
+                    <p>Зачем возить ребенка после школы в художку или на музыку? У нас рисование преподается на уровне художественной школы, а уроки музыки звучат современно.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎤</div>
+                    <h3>Уверенность в себе</h3>
+                    <p>На уроках ораторского искусства мы учим детей смело говорить, аргументировать и не бояться публики. Ваш ребенок забудет про страх у доски.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Приглашение на ДОД -->
+        <section class="invite" id="invite">
+            <div class="invite-content">
+                <h2>Почувствуйте энергию школы</h2>
+                <p style="font-size: 1.3rem; margin-bottom: 2rem; font-weight: 500;">Увидеть красивую картинку на сайте — это одно. <br>А почувствовать энергию школы — совсем другое.</p>
+                <p>Мы приглашаем вас на День открытых дверей. Мы покажем, как выглядит современная начальная школа, где детям по-настоящему интересно учиться. Вы сможете лично познакомиться с преподавателями и задать любые вопросы.</p>
+                
+                <div class="contact-info">
+                    <div class="info-box">
+                        <span>Когда</span>
+                        <strong>[Дата] в [Время]</strong>
+                    </div>
+                    <div class="info-box">
+                        <span>Где</span>
+                        <strong>[Адрес]</strong>
+                    </div>
+                </div>
+
+                <p style="margin-bottom: 2.5rem; opacity: 0.9;">Мы намеренно делаем камерное мероприятие, чтобы уделить время каждой семье и не создавать суеты. Количество мест ограничено.</p>
+                
+                <div id="register">
+                    <p style="font-weight: 600; margin-bottom: 1.5rem; color: var(--accent);">Забронируйте место для себя и ребенка здесь:</p>
+                    <a href="[Ссылка на регистрацию]" class="btn" style="background: var(--teal); box-shadow: 0 4px 15px rgba(98, 194, 163, 0.4);">Забронировать место</a>
+                </div>
+
+                <!-- Бонус P.S. -->
+                <div class="ps-bonus">
+                    <div class="ps-icon">💡</div>
+                    <div class="ps-text">
+                        <strong>P.S.</strong> Все дети, пришедшие на День открытых дверей, смогут собрать своего первого мини-робота, пока мы с вами будем общаться за чашкой кофе.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Школа СамПи. Все права защищены.</p>
+    </footer>
+
+    <!-- Скрипты -->
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+        const links = document.querySelectorAll('.nav-links a');
+
+        mobileMenu.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            navLinks.classList.toggle('active');
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                navLinks.classList.remove('active');
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                header.style.boxShadow = '0 2px 20px rgba(0, 0, 0, 0.08)';
+            } else {
+                header.style.boxShadow = '0 2px 15px rgba(0, 0, 0, 0.02)';
+            }
+        });
+    </script>
+</body>
+</html>
